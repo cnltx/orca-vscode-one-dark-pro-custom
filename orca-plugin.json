@@ -1,11 +1,13 @@
 {
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
   "manifestVersion": 2,
   "id": "vscode-one-dark-pro-custom",
   "name": "VS Code One Dark Pro (Custom)",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "execution": "data",
-  "description": "Port of the local VS Code One Dark Pro theme (non-vivid #282c34 background) with custom Dark+ token and semantic syntax colors, plus matching terminal palette.",
+  "description": "Port of VS Code's One Dark Pro (non-vivid #282c34) with the user's Dark+ token/semantic colors, matching terminal palette, and TextMate C/C++ syntax highlighting so types, functions, variables, macros and constants get VS Code-like colors in Orca.",
   "license": "MIT",
+  "repository": "https://github.com/cnltx/orca-vscode-one-dark-pro-custom",
   "engines": {
     "orca": ">=1.4.246"
   },
@@ -22,6 +24,58 @@
         "id": "vscode-one-dark-pro-custom",
         "title": "VS Code One Dark Pro (Custom)",
         "path": "terminal/vscode-one-dark-pro-custom.json"
+      }
+    ],
+    "syntaxes": [
+      {
+        "id": "c",
+        "title": "C",
+        "scopeName": "source.c",
+        "path": "syntaxes/c.tmLanguage.json",
+        "configuration": "syntaxes/cpp.language-configuration.json",
+        "extensions": [
+          ".c",
+          ".h",
+          ".i"
+        ],
+        "filenames": []
+      },
+      {
+        "id": "cpp",
+        "title": "C++",
+        "scopeName": "source.cpp",
+        "path": "syntaxes/cpp.tmLanguage.json",
+        "configuration": "syntaxes/cpp.language-configuration.json",
+        "extensions": [
+          ".cpp",
+          ".cc",
+          ".cxx",
+          ".c++",
+          ".hpp",
+          ".hh",
+          ".hxx",
+          ".h++",
+          ".inl",
+          ".ipp",
+          ".tpp"
+        ],
+        "filenames": []
+      },
+      {
+        "id": "cpp-embedded-macro",
+        "title": "C++ Macros",
+        "scopeName": "source.cpp.embedded.macro",
+        "path": "syntaxes/cpp.embedded.macro.tmLanguage.json",
+        "extensions": [],
+        "filenames": []
+      },
+      {
+        "id": "regexp-python",
+        "title": "Python Regular Expressions",
+        "scopeName": "source.regexp.python",
+        "path": "syntaxes/regexp-python.tmLanguage.json",
+        "extensions": [],
+        "filenames": []
       }
     ]
   },
