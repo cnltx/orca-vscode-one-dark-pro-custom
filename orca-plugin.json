@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 2,
+  "id": "vscode-one-dark-pro-custom",
+  "name": "VS Code One Dark Pro (Custom)",
+  "version": "1.0.0",
+  "execution": "data",
+  "description": "Port of the local VS Code One Dark Pro theme (non-vivid #282c34 background) with custom Dark+ token and semantic syntax colors, plus matching terminal palette.",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "vscode-one-dark-pro-custom",
+        "title": "VS Code One Dark Pro (Custom)",
+        "path": "themes/vscode-one-dark-pro-custom.json"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "vscode-one-dark-pro-custom",
+        "title": "VS Code One Dark Pro (Custom)",
+        "path": "terminal/vscode-one-dark-pro-custom.json"
+      }
+    ]
+  },
+  "capabilities": []
+}
