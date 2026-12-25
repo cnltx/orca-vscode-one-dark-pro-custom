@@ -141,6 +141,30 @@ print("c: dropped", sorted(dropped_c), "patterns", len(c["patterns"]))
 # ---------- C++ grammar ----------
 cpp = load(os.path.join(EXTENSIONS, "cpp", "syntaxes", "cpp.tmLanguage.json"))
 cpp, dropped_cpp = preprocess(cpp, make_rename_rules("cpp"))
+cpp_heuristics = [
+    {"match": r"(?<=\()([A-Za-z_]\w*)(?=\s*\)\s*[A-Za-z_(&*!~])", "name": "entity.name.type.cpp"},
+    {"match": r"(?<![\w.])([A-Za-z_]\w*)(?=\s+(?:\*\s*)?[A-Za-z_]\w*\s*(?:[;=,\[)]|$))", "name": "entity.name.type.cpp"},
+    {"match": r"\b(?:[A-Z][A-Z0-9_]+|[a-z][a-z0-9]*[A-Z][A-Z0-9_]+)\b", "name": "support.variable.macro.cpp"},
+]
+for context in ("evaluation_context", "ternary_operator"):
+    patterns = cpp["repository"].get(context, {}).get("patterns", [])
+    unknown = [i for i, p in enumerate(patterns) if isinstance(p, dict) and p.get("include") == "#unknown_variable"]
+    if unknown:
+        patterns[unknown[0]:unknown[0]] = cpp_heuristics
+
+# Make every all-caps unknown identifier (the grammar's $4 capture) a macro.
+def rename_unknown_caps(node):
+    if isinstance(node, dict):
+        for k, v in list(node.items()):
+            if k in ("name", "contentName") and isinstance(v, str):
+                node[k] = v.replace("variable.other.unknown.$4.cpp", "support.variable.macro.$4.cpp")
+            else:
+                rename_unknown_caps(v)
+    elif isinstance(node, list):
+        for x in node:
+            rename_unknown_caps(x)
+
+rename_unknown_caps(cpp)
 dump(os.path.join(SYNTAX_DIR, "cpp.tmLanguage.json"), cpp)
 print("cpp: dropped", sorted(dropped_cpp), "patterns", len(cpp["patterns"]))
 

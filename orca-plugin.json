@@ -3,7 +3,7 @@
   "manifestVersion": 2,
   "id": "vscode-one-dark-pro-custom",
   "name": "VS Code One Dark Pro (Custom)",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "execution": "data",
   "description": "Port of VS Code's One Dark Pro (non-vivid #282c34) with the user's Dark+ token/semantic colors, matching terminal palette, and TextMate C/C++ syntax highlighting so types, functions, variables, macros and constants get VS Code-like colors in Orca.",
   "license": "MIT",
